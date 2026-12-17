@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu Học Tập Tương Tác: Ester - Lipid - Xà Phòng & Chất Giặt Rửa - Hóa Học 12</title>
+  <!-- Google Fonts: Roboto & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-grad: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7928ca 100%);
+      --bg-page: #f4f6fb;
+      --card-bg: #ffffff;
+      --text-main: #2d3748;
+      --text-muted: #718096;
+      --success-color: #10b981;
+      --success-bg: #ecfdf5;
+      --error-color: #ef4444;
+      --error-bg: #fef2f2;
+      --warning-color: #f59e0b;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .pht-header {
+      background: var(--primary-grad);
+      color: #fff;
+      padding: 30px 20px 25px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .header-top {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .badge-label {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .title-main {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .title-sub {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .btn-admin {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-admin:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: -20px auto 0;
+      padding: 0 15px;
+    }
+
+    .student-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-control {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: #2a5298;
+      box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      margin-bottom: 25px;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-score {
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .objective-list {
+      list-style-type: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .objective-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+
+    .objective-list i {
+      color: #2563eb;
+      margin-top: 4px;
+    }
+
+    .q-item {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #eef2f6;
+      background: #fafbfc;
+      margin-bottom: 16px;
+      transition: all 0.2s;
+    }
+
+    .q-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      transition: all 0.2s;
+    }
+
+    .opt-label:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .opt-label input[type="radio"] {
+      accent-color: #2563eb;
+      transform: scale(1.15);
+    }
+
+    .fill-sentence {
+      line-height: 2.2;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      border-radius: 4px 8px 8px 4px;
+    }
+
+    .fill-select {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1e293b;
+      background: #ffffff;
+      outline: none;
+      cursor: pointer;
+      margin: 0 4px;
+      transition: border-color 0.2s;
+      max-width: 100%;
+    }
+
+    .fill-select:focus {
+      border-color: #2563eb;
+    }
+
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .tf-table th, .tf-table td {
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .tf-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+      color: #334155;
+    }
+
+    .tf-col-choice {
+      width: 75px;
+      text-align: center;
+    }
+
+    .tf-radio {
+      accent-color: #2563eb;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+
+    .matching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .matching-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col-header {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .match-target-desc {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .dnd-hint {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 14px;
+      background: #eff6ff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dnd-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      min-height: 120px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dnd-item {
+      width: 160px;
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      cursor: grab;
+      box-shadow: var(--shadow-sm);
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+
+    .dnd-item.selected {
+      border-color: #2563eb !important;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35) !important;
+      transform: scale(1.05);
+      animation: dndPulse 1.5s infinite;
+    }
+
+    @keyframes dndPulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.4); }
+      50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.15); }
+    }
+
+    .dnd-item.touch-dragging {
+      opacity: 0.9;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transform: scale(1.08);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .dnd-item:active {
+      cursor: grabbing;
+    }
+
+    .dnd-item img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 6px;
+      background: #e2e8f0;
+      pointer-events: none;
+    }
+
+    .dnd-item-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.25;
+      pointer-events: none;
+    }
+
+    .dnd-item-select-mobile {
+      width: 100%;
+      margin-top: 6px;
+      padding: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      color: #1e293b;
+      cursor: pointer;
+    }
+
+    .btn-return-pool {
+      margin-top: 6px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #dc2626;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-return-pool:hover {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .dropzone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .dropzone {
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      transition: background-color 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .dropzone.dragover {
+      background-color: #e0e7ff;
+      border-color: #4338ca;
+    }
+
+    .dropzone.target-highlight {
+      background-color: #eff6ff !important;
+      border-color: #2563eb !important;
+      border-style: solid !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+    }
+
+    .dropzone.target-highlight::after {
+      content: "👉 Chạm vào đây để đặt thẻ";
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-top: 4px;
+      background: #dbeafe;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .dropzone-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334155;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .video-grid-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .video-grid-dual {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .video-sub-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-sub-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #1e293b;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .video-wrapper video {
+      object-fit: cover;
+    }
+
+    .btn-yt-direct {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 8px 16px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1.5px solid #f87171;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .btn-yt-direct:hover {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .video-helper-note {
+      font-size: 0.86rem;
+      color: #64748b;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .result-feedback {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .is-correct {
+      background-color: var(--success-bg) !important;
+      border-color: var(--success-color) !important;
+      color: #065f46 !important;
+    }
+
+    .is-incorrect {
+      background-color: var(--error-bg) !important;
+      border-color: var(--error-color) !important;
+      color: #991b1b !important;
+    }
+
+    .score-summary-modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 15px;
+    }
+
+    .score-modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .score-badge-circle {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #eef2ff;
+      border: 4px solid #4f46e5;
+      color: #4338ca;
+    }
+
+    .score-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-total {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #6366f1;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 18px 0;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .sync-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 12px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .quick-review-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1px solid #86efac;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-top: 25px;
+    }
+
+    .quick-review-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .quick-review-list {
+      list-style-type: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .quick-review-list li {
+      font-size: 0.93rem;
+      color: #14532d;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .quick-review-list i {
+      color: #16a34a;
+      margin-top: 3px;
+    }
+
+    .btn-submit-all {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-submit-all:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.45);
+    }
+
+    .admin-modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1100;
+      padding: 15px;
+    }
+
+    .admin-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .admin-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      font-size: 1.4rem;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .btn-close:hover {
+      color: #334155;
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .sec-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .sec-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .sec-points-input {
+      width: 70px;
+      padding: 5px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .btn-save-admin {
+      background: #2563eb;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 15px;
+      transition: background 0.2s;
+    }
+
+    .btn-save-admin:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-export-file {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-export-file:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+    }
+
+    .alert-banner {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      margin-bottom: 14px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-notification {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: #065f46;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 9999;
+      transform: translateY(-80px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .toast-notification.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="pht-header">
+    <div class="header-top">
+      <div>
+        <span class="badge-label"><i class="fa-solid fa-graduation-cap"></i> <span id="display-subject">HÓA HỌC 12</span></span>
+        <h1 class="title-main" id="display-lesson-title">CHƯƠNG 1: ESTER – LIPID – XÀ PHÒNG & CHẤT GIẶT RỬA</h1>
+        <p class="title-sub">Phiếu học tập tương tác - Kiểm tra & Củng cố kiến thức theo chương trình GDPT 2018 (KNTT)</p>
+      </div>
+      <div>
+        <button type="button" class="btn-admin" id="open-admin-btn">
+          <i class="fa-solid fa-gear"></i> QUẢN TRỊ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Student Info Card -->
+    <section class="student-card">
+      <div class="form-group">
+        <label for="student-name"><i class="fa-solid fa-user"></i> Họ và tên học sinh:</label>
+        <input type="text" id="student-name" class="form-control" placeholder="Nhập đầy đủ họ và tên..." required>
+      </div>
+      <div class="form-group">
+        <label for="student-class"><i class="fa-solid fa-users-rectangle"></i> Lớp học:</label>
+        <input type="text" id="student-class" class="form-control" placeholder="Ví dụ: 12A1" required>
+      </div>
+      <div class="form-group">
+        <label><i class="fa-solid fa-calendar-check"></i> Trạng thái:</label>
+        <div style="font-weight: 700; color: #2563eb; padding: 9px 0;">
+          <i class="fa-solid fa-circle-play"></i> Sẵn sàng làm bài
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Objectives -->
+    <section class="card" id="sec-objectives">
+      <div class="card-header-banner">
+        <h2 class="card-title"><i class="fa-solid fa-bullseye" style="color: #4f46e5;"></i> MỤC TIÊU & HƯỚNG DẪN</h2>
+      </div>
+      <ul class="objective-list">
+        <li><i class="fa-solid fa-circle-check"></i> <span><strong>Ester:</strong> Nêu được khái niệm, viết CTCT và gọi tên ester đơn chức (RCOOR'); giải thích nhiệt độ sôi thấp; trình bày phản ứng thủy phân (acid/base) và phản ứng ester hóa.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span><strong>Lipid & Chất béo:</strong> Nắm khái niệm chất béo (triester của glycerol và acid béo), phân biệt acid béo no/không no, omega-3/omega-6; trình bày phản ứng hydrogen hóa và sự ôi hóa.</span></li>
+        <li><i class="fa-solid fa-circle-check"></i> <span><strong>Xà phòng & Chất giặt rửa:</strong> Phân biệt cấu tạo (đầu ưa nước - đuôi kị nước), cơ chế giặt rửa, sản xuất xà phòng và ưu/nhược điểm so với chất giặt rửa tổng hợp.</span></li>
+        <li><i class="fa-solid fa-hand-pointer"></i> <span><strong>Hướng dẫn:</strong> Học sinh làm lần lượt các phần. Ở mục kéo thả có thể kéo trực tiếp, chạm chọn thẻ rồi chạm ô, hoặc chọn ô từ menu trên thẻ. Xong bấm <strong>NỘP BÀI & CHẤM ĐIỂM</strong>.</span></li>
+      </ul>
+    </section>
+
+    <!-- KHU VỰC 1: TRẮC NGHIỆM NHANH -->
+    <section class="card" id="sec-mcq">
+      <div class="card-header-banner">
+        <h2 class="card-title"><i class="fa-solid fa-list-check" style="color: #2563eb;"></i> KHU VỰC 1: TRẮC NGHIỆM NHANH</h2>
+        <span class="section-score" id="score-badge-mcq">Điểm: 2.0</span>
+      </div>
+
+      <!-- MCQ 1 -->
+      <div class="q-item" data-correct="B">
+        <div class="q-title">Câu 1: Tên gọi của ester có công thức cấu tạo HCOOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> là:</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="mcq-0" value="A"> A. Ethyl ethanoate (ethyl acetate)</label>
+          <label class="opt-label"><input type="radio" name="mcq-0" value="B"> B. Propyl methanoate (propyl formate)</label>
+          <label class="opt-label"><input type="radio" name="mcq-0" value="C"> C. Methyl propanoate</label>
+          <label class="opt-label"><input type="radio" name="mcq-0" value="D"> D. Propyl ethanoate</label>
+        </div>
+        <div class="result-feedback"></div>
+      </div>
+
+      <!-- MCQ 2 -->
+      <div class="q-item" data-correct="B">
+        <div class="q-title">Câu 2: Để điều chế ester ethyl acetate (CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>) bằng phản ứng ester hóa, người ta đun nóng cặp chất nào sau đây với xúc tác H<sub>2</sub>SO<sub>4</sub> đặc?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="mcq-1" value="A"> A. HCOOH và C<sub>2</sub>H<sub>5</sub>OH</label>
+          <label class="opt-label"><input type="radio" name="mcq-1" value="B"> B. CH<sub>3</sub>COOH và C<sub>2</sub>H<sub>5</sub>OH</label>
+          <label class="opt-label"><input type="radio" name="mcq-1" value="C"> C. CH<sub>3</sub>COOH và CH<sub>3</sub>OH</label>
+          <label class="opt-label"><input type="radio" name="mcq-1" value="D"> D. C<sub>2</sub>H<sub>5</sub>COOH và CH<sub>3</sub>OH</label>
+        </div>
+        <div class="result-feedback"></div>
+      </div>
+
+      <!-- MCQ 3 -->
+      <div class="q-item" data-correct="A">
+        <div class="q-title">Câu 3: Acid béo nào sau đây thuộc loại acid béo không no?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="mcq-2" value="A"> A. CH<sub>3</sub>[CH<sub>2</sub>]<sub>7</sub>CH=CH[CH<sub>2</sub>]<sub>7</sub>COOH</label>
+          <label class="opt-label"><input type="radio" name="mcq-2" value="B"> B. CH<sub>3</sub>[CH<sub>2</sub>]<sub>14</sub>COOH</label>
+          <label class="opt-label"><input type="radio" name="mcq-2" value="C"> C. CH<sub>3</sub>[CH<sub>2</sub>]<sub>16</sub>COOH</label>
+          <label class="opt-label"><input type="radio" name="mcq-2" value="D"> D. CH<sub>3</sub>COOH</label>
+        </div>
+        <div class="result-feedback"></div>
+      </div>
+
+      <!-- MCQ 4 -->
+      <div class="q-item" data-correct="D">
+        <div class="q-title">Câu 4: Chất nào sau đây là thành phần chính của chất giặt rửa tổng hợp?</div>
+        <div class="options-grid">
+          <label class="opt-label"><input type="radio" name="mcq-3" value="A"> A. CH<sub>3</sub>[CH<sub>2</sub>]<sub>14</sub>COONa</label>
+          <label class="opt-label"><input type="radio" name="mcq-3" value="B"> B. CH<sub>3</sub>[CH<sub>2</sub>]<sub>16</sub>COOK</label>
+          <label class="opt-label"><input type="radio" name="mcq-3" value="C"> C. (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub></label>
+          <label class="opt-label"><input type="radio" name="mcq-3" value="D"> D. CH<sub>3</sub>[CH<sub>2</sub>]<sub>10</sub>CH<sub>2</sub>OSO<sub>3</sub>Na</label>
+        </div>
+        <div class="result-feedback"></div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 2: ĐIỀN KHUYẾT TRỌNG TÂM -->
+    <section class="card" id="sec-fill">
+      <div class="card-header-banner">
+        <h2 class="card-title"><i class="fa-solid fa-pen-to-square" style="color: #0d9488;"></i> KHU VỰC 2: ĐIỀN KHUYẾT TRỌNG TÂM</h2>
+        <span class="section-score" id="score-badge-fill">Điểm: 1.5</span>
+      </div>
+
+      <div class="fill-sentence" data-ans="mot-chieu">
+        1. Phản ứng thủy phân ester trong môi trường base (NaOH, KOH) gọi là phản ứng xà phòng hóa và là phản ứng 
+        <select class="fill-select" id="fill-0">
+          <option value="">-- Chọn đáp án --</option>
+          <option value="thuan-nghich">thuận nghịch</option>
+          <option value="mot-chieu">một chiều</option>
+          <option value="trung-hoa">trung hòa</option>
+          <option value="trung-hop">trùng hợp</option>
+        </select>
+        tạo thành muối carboxylate và alcohol.
+        <div class="result-feedback"></div>
+      </div>
+
+      <div class="fill-sentence" data-ans="hydrogen-hoa">
+        2. Trong công nghiệp, người ta chuyển hóa dầu thực vật (chất béo lỏng chứa gốc không no) thành bơ thực vật (chất béo rắn) bằng phản ứng 
+        <select class="fill-select" id="fill-1">
+          <option value="">-- Chọn phản ứng --</option>
+          <option value="xa-phong-hoa">xà phòng hóa</option>
+          <option value="hydrogen-hoa">hydrogen hóa</option>
+          <option value="oxi-hoa">oxi hóa bằng oxygen không khí</option>
+          <option value="ester-hoa">ester hóa</option>
+        </select>.
+        <div class="result-feedback"></div>
+      </div>
+
+      <div class="fill-sentence" data-ans="dau-ua-nuoc">
+        3. Khi xà phòng và chất giặt rửa hòa tan vào nước, phần đuôi kị nước thâm nhập vào vết bẩn dầu mỡ, còn 
+        <select class="fill-select" id="fill-2">
+          <option value="">-- Chọn bộ phận --</option>
+          <option value="duoi-ki-nuoc">đuôi kị nước (gốc R)</option>
+          <option value="dau-ua-nuoc">đầu ưa nước (phần phân cực)</option>
+          <option value="nhom-methyl">nhóm methyl (-CH3)</option>
+          <option value="vong-benzene">vòng benzene</option>
+        </select>
+        quay ra ngoài tiếp xúc với nước giúp phân tán vết bẩn và rửa trôi.
+        <div class="result-feedback"></div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 3: ĐÁNH GIÁ ĐÚNG / SAI -->
+    <section class="card" id="sec-tf">
+      <div class="card-header-banner">
+        <h2 class="card-title"><i class="fa-solid fa-circle-question" style="color: #ea580c;"></i> KHU VỰC 3: ĐÁNH GIÁ ĐÚNG / SAI</h2>
+        <span class="section-score" id="score-badge-tf">Điểm: 1.5</span>
+      </div>
+      <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 12px;">Đánh giá tính chính xác của mỗi nhận định sau đây dựa trên kiến thức bài học:</p>
+      
+      <table class="tf-table">
+        <thead>
+          <tr>
+            <th>Nội dung phát biểu</th>
+            <th class="tf-col-choice">Đúng</th>
+            <th class="tf-col-choice">Sai</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tf-row" data-correct="D">
+            <td><strong>1.</strong> Ester đơn chức có công thức chung là RCOOR', trong đó R là gốc hydrocarbon hoặc H, còn R' phải là gốc hydrocarbon.</td>
+            <td class="tf-col-choice"><input type="radio" name="tf-0" value="D" class="tf-radio"></td>
+            <td class="tf-col-choice"><input type="radio" name="tf-0" value="S" class="tf-radio"></td>
+          </tr>
+          <tr class="tf-row" data-correct="S">
+            <td><strong>2.</strong> Các chất béo (dầu, mỡ) thường nặng hơn nước và tan tốt trong nước ở nhiệt độ thường.</td>
+            <td class="tf-col-choice"><input type="radio" name="tf-1" value="D" class="tf-radio"></td>
+            <td class="tf-col-choice"><input type="radio" name="tf-1" value="S" class="tf-radio"></td>
+          </tr>
+          <tr class="tf-row" data-correct="D">
+            <td><strong>3.</strong> Dầu mỡ để lâu trong không khí bị ôi là do các gốc acid béo không no bị oxi hóa chậm bởi oxygen tạo hợp chất có mùi khó chịu.</td>
+            <td class="tf-col-choice"><input type="radio" name="tf-2" value="D" class="tf-radio"></td>
+            <td class="tf-col-choice"><input type="radio" name="tf-2" value="S" class="tf-radio"></td>
+          </tr>
+          <tr class="tf-row" data-correct="S">
+            <td><strong>4.</strong> Xà phòng có ưu điểm vượt trội hơn chất giặt rửa tổng hợp là hoạt động rất tốt trong nước cứng và môi trường acid.</td>
+            <td class="tf-col-choice"><input type="radio" name="tf-3" value="D" class="tf-radio"></td>
+            <td class="tf-col-choice"><input type="radio" name="tf-3" value="S" class="tf-radio"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- KHU VỰC 4: NỐI CỘT TƯƠNG ỨNG -->
+    <section class="card" id="sec-match">
+      <div class="card-header-banner">
+        <h2 class="card-title"><i class="fa-solid fa-arrows-split-up-and-left" style="color: #9333ea;"></i> KHU VỰC 4: NỐI CỘT TƯƠNG ỨNG</h2>
+        <span class="section-score" id="score-badge-match">Điểm: 1.5</span>
+      </div>
+      <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 14px;">Ghép mỗi đối tượng ở Cột A với đặc điểm/nguồn gốc/ứng dụng phù hợp nhất ở Cột B:</p>
+
+      <div class="matching-grid">
+        <!-- Column A -->
+        <div>
+          <div class="match-col-header"><i class="fa-solid fa-cube"></i> CỘT A: HỢP CHẤT / CHẤT BÉO</div>
+          
+          <div class="match-row" data-ans="B">
+            <span><strong>1. Isoamyl acetate</strong></span>
+            <select class="form-control" style="width: auto; padding: 6px 10px;" id="match-0">
+              <option value="">Ghép với...</option>
+              <option value="A">Lựa chọn A</option>
+              <option value="B">Lựa chọn B</option>
+              <option value="C">Lựa chọn C</option>
+              <option value="D">Lựa chọn D</option>
+            </select>
+          </div>
+
+          <div class="match-row" data-ans="D">
+            <span><strong>2. Aspirin</strong></span>
+            <select class="form-control" style="width: auto; padding: 6px 10px;" id="match-1">
+              <option value="">Ghép với...</option>
+              <option value="A">Lựa chọn A</option>
+              <option value="B">Lựa chọn B</option>
+              <option value="C">Lựa chọn C</option>
+              <option value="D">Lựa chọn D</option>
+            </select>
+          </div>
+
+          <div class="match-row" data-ans="A">
+            <span><strong>3. Acid béo omega-3</strong></span>
+            <select class="form-control" style="width: auto; padding: 6px 10px;" id="match-2">
+              <option value="">Ghép với...</option>
+              <option value="A">Lựa chọn A</option>
+              <option value="B">Lựa chọn B</option>
+              <option value="C">Lựa chọn C</option>
+              <option value="D">Lựa chọn D</option>
+            </select>
+          </div>
+
+          <div class="match-row" data-ans="C">
+            <span><strong>4. Nước quả bồ kết, bồ hòn</strong></span>
+            <select class="form-control" style="width: auto; padding: 6px 10px;" id="match-3">
+              <option value="">Ghép với...</option>
+              <option value="A">Lựa chọn A</option>
+              <option value="B">Lựa chọn B</option>
+              <option value="C">Lựa chọn C</option>
+              <option value="D">Lựa chọn D</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Column B -->
+        <div>
+          <div class="match-col-header"><i class="fa-solid fa-list-ol"></i> CỘT B: ĐẶC ĐIỂM / ỨNG DỤNG</div>
+          <div class="match-target-desc"><strong>A.</strong> Có liên kết đôi đầu tiên ở vị trí số 3 từ nhóm methyl, có nhiều trong dầu cá biển.</div>
+          <div class="match-target-desc"><strong>B.</strong> Ester có mùi thơm đặc trưng của chuối chín (dầu chuối).</div>
+          <div class="match-target-desc"><strong>C.</strong> Ví dụ về chất giặt rửa tự nhiên, thân thiện với môi trường.</div>
+          <div class="match-target-desc"><strong>D.</strong> Hợp chất chứa nhóm ester dùng làm thuốc giảm đau, hạ sốt.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC 5: KÉO THẢ HÌNH ẢNH & ĐỐI TƯỢNG -->
+    <section class="card" id="sec-dnd">
+      <div class="card-header-banner">
+        <h2 class="card-title"><i class="fa-solid fa-images" style="color: #ec4899;"></i> KHU VỰC 5: KÉO THẢ HÌNH ẢNH & ĐỐI TƯỢNG</h2>
+        <span class="section-score" id="score-badge-dnd">Điểm: 1.5</span>
+      </div>
+      
+      <div class="dnd-hint">
+        <i class="fa-solid fa-circle-info"></i>
+        <span><strong>Cách làm trên điện thoại:</strong> Chạm vào thẻ rồi chạm vào ô đáp án <em>HOẶC</em> chọn ô trực tiếp từ menu chọn bên dưới mỗi thẻ.</span>
+      </div>
+
+      <!-- Item pool -->
+      <div class="dnd-pool" id="dnd-source-pool">
+        <div class="dnd-item" draggable="true" id="item-wax" data-match="box-wax">
+          <img src="sap ong.jpg" onerror="this.onerror=null; this.src='https://placehold.co/160x100/fef3c7/78350f?text=Sap+Ong';" alt="Sáp ong" id="img-wax">
+          <div class="dnd-item-title">Sáp ong (Tự nhiên)</div>
+          <select class="dnd-item-select-mobile" onchange="handleMobileSelectChange(this, 'item-wax')">
+            <option value="">-- Đặt vào ô... --</option>
+            <option value="box-wax">Ô 1: Ester mạch dài tự nhiên</option>
+            <option value="box-omega6">Ô 2: Nguồn giàu omega-6</option>
+            <option value="box-jasmine">Ô 3: Ester tạo hương (hoa nhài)</option>
+          </select>
+        </div>
+
+        <div class="dnd-item" draggable="true" id="item-omega6" data-match="box-omega6">
+          <img src="top-6-loai-dau-huong-duong-tot-nhat-hien-nay-202309221058467819.jpeg" onerror="this.onerror=null; this.src='https://placehold.co/160x100/fffbeb/854d0e?text=Dau+Huong+Duong';" alt="Dầu hướng dương" id="img-omega6">
+          <div class="dnd-item-title">Dầu hướng dương / Dầu mè</div>
+          <select class="dnd-item-select-mobile" onchange="handleMobileSelectChange(this, 'item-omega6')">
+            <option value="">-- Đặt vào ô... --</option>
+            <option value="box-wax">Ô 1: Ester mạch dài tự nhiên</option>
+            <option value="box-omega6">Ô 2: Nguồn giàu omega-6</option>
+            <option value="box-jasmine">Ô 3: Ester tạo hương (hoa nhài)</option>
+          </select>
+        </div>
+
+        <div class="dnd-item" draggable="true" id="item-jasmine" data-match="box-jasmine">
+          <img src="hoa nhài.jpg" onerror="this.onerror=null; this.src='https://placehold.co/160x100/f0fdf4/166534?text=Hoa+Nhai';" alt="Hoa nhài" id="img-jasmine">
+          <div class="dnd-item-title">Hoa nhài (Hương liệu)</div>
+          <select class="dnd-item-select-mobile" onchange="handleMobileSelectChange(this, 'item-jasmine')">
+            <option value="">-- Đặt vào ô... --</option>
+            <option value="box-wax">Ô 1: Ester mạch dài tự nhiên</option>
+            <option value="box-omega6">Ô 2: Nguồn giàu omega-6</option>
+            <option value="box-jasmine">Ô 3: Ester tạo hương (hoa nhài)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Drop Targets -->
+      <div class="dropzone-grid">
+        <div class="dropzone" id="box-wax" data-accept="box-wax">
+          <div class="dropzone-label"><i class="fa-solid fa-hexagon-nodes"></i> Ô 1: Chứa ester mạch dài có trong tự nhiên</div>
+        </div>
+        <div class="dropzone" id="box-omega6" data-accept="box-omega6">
+          <div class="dropzone-label"><i class="fa-solid fa-seedling"></i> Ô 2: Nguồn thực vật giàu acid béo omega-6</div>
+        </div>
+        <div class="dropzone" id="box-jasmine" data-accept="box-jasmine">
+          <div class="dropzone-label"><i class="fa-solid fa-spa"></i> Ô 3: Chứa benzyl acetate tạo mùi thơm mĩ phẩm</div>
+        </div>
+      </div>
+      <div class="result-feedback" id="feedback-dnd"></div>
+    </section>
+
+    <!-- KHU VỰC 6: XEM THÍ NGHIỆM VIDEO & TRẢ LỜI -->
+    <section class="card" id="sec-video">
+      <div class="card-header-banner">
+        <h2 class="card-title"><i class="fa-solid fa-circle-play" style="color: #dc2626;"></i> KHU VỰC 6: XEM THÍ NGHIỆM VIDEO & TRẢ LỜI</h2>
+        <span class="section-score" id="score-badge-video">Điểm: 2.0</span>
+      </div>
+
+      <div class="video-grid-dual">
+        <!-- Video 1: Thủy phân ester -->
+        <div class="video-sub-card">
+          <div class="video-sub-title">
+            <i class="fa-solid fa-flask-vial" style="color: #7c3aed;"></i> Video 1: Thủy phân ethyl acetate (H<sub>2</sub>SO<sub>4</sub> / NaOH)
+          </div>
+          <div class="video-wrapper" id="video-wrapper-1">
+            <!-- Dynamic Smart Video Player rendered by JS -->
+          </div>
+          <div id="video-ext-link-1" style="text-align: center; margin-bottom: 8px;"></div>
+          <div class="fill-sentence" data-ans="dong-nhat" style="margin-top: 5px; margin-bottom: 0;">
+            1. Sau khi đun cách thủy ống nghiệm chứa ethyl acetate và dung dịch NaOH 30% ở 60–70°C, hiện tượng quan sát được là tạo thành hỗn hợp 
+            <select class="fill-select" id="vid-0">
+              <option value="">-- Chọn hiện tượng --</option>
+              <option value="dong-nhat">đồng nhất (một lớp)</option>
+              <option value="tach-2-lop">tách thành 2 lớp rõ rệt</option>
+              <option value="ket-tua-vang">kết tủa màu vàng</option>
+              <option value="khi-thoat-ra">sủi bọt khí không màu</option>
+            </select>.
+            <div class="result-feedback"></div>
+          </div>
+        </div>
+
+        <!-- Video 2: Phản ứng xà phòng hóa chất béo -->
+        <div class="video-sub-card">
+          <div class="video-sub-title">
+            <i class="fa-solid fa-fire-burner" style="color: #ea580c;"></i> Video 2: Phản ứng xà phòng hóa chất béo
+          </div>
+          <div class="video-wrapper" id="video-wrapper-2">
+            <!-- Dynamic Smart Video Player rendered by JS -->
+          </div>
+          <div id="video-ext-link-2" style="text-align: center; margin-bottom: 8px;"></div>
+          <div class="fill-sentence" data-ans="glycerol" style="margin-top: 5px; margin-bottom: 0;">
+            2. Đun chất béo với dung dịch NaOH đặc hoặc KOH đặc thu được muối sodium/potassium của acid béo (xà phòng) và 
+            <select class="fill-select" id="vid-1">
+              <option value="">-- Chọn sản phẩm --</option>
+              <option value="glycerol">glycerol</option>
+              <option value="ethanol">ethanol</option>
+              <option value="glucose">glucose</option>
+              <option value="nuoc">nước cất</option>
+            </select>.
+            <div class="result-feedback"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="video-helper-note"><i class="fa-solid fa-circle-info"></i> Giáo viên có thể nhập liên kết (YouTube, Google Drive, MP4 trực tiếp) hoặc tải lên video từ máy tính trong mục <strong>⚙️ QUẢN TRỊ</strong>.</p>
+    </section>
+
+    <!-- Submit Button -->
+    <button type="button" class="btn-submit-all" id="btn-submit">
+      <i class="fa-solid fa-paper-plane"></i> NỘP BÀI & CHẤM ĐIỂM TỰ ĐỘNG
+    </button>
+
+    <!-- Quick Review -->
+    <div class="quick-review-card">
+      <div class="quick-review-title">
+        <i class="fa-solid fa-bolt-lightning"></i> GHI NHỚ SIÊU NHANH BÀI HỌC (KEY POINTS)
+      </div>
+      <ul class="quick-review-list">
+        <li><i class="fa-solid fa-star"></i> <strong>Ester đơn chức (RCOOR'):</strong> Không có liên kết hydrogen giữa các phân tử nên nhiệt độ sôi thấp hơn hẳn alcohol và carboxylic acid cùng phân tử khối; nhẹ hơn nước, ít tan trong nước.</li>
+        <li><i class="fa-solid fa-star"></i> <strong>Thủy phân ester:</strong> Trong môi trường acid là phản ứng thuận nghịch; trong môi trường base (phản ứng xà phòng hóa) là phản ứng một chiều.</li>
+        <li><i class="fa-solid fa-star"></i> <strong>Chất béo (triglyceride):</strong> Là triester của glycerol và acid béo. Chứa nhiều gốc no → rắn (mỡ động vật); chứa nhiều gốc không no → lỏng (dầu thực vật).</li>
+        <li><i class="fa-solid fa-star"></i> <strong>Hydrogen hóa & ôi hóa:</strong> Dầu thực vật cộng H<sub>2</sub> (t°, p, xt) tạo bơ thực vật. Để lâu ngoài không khí, gốc không no bị oxi hóa chậm gây hiện tượng ôi mỡ.</li>
+        <li><i class="fa-solid fa-star"></i> <strong>Xà phòng & Chất giặt rửa:</strong> Đều có đầu ưa nước (phân cực) và đuôi kị nước (gốc R không phân cực). Xà phòng khó dùng trong nước cứng và môi trường acid; chất giặt rửa tổng hợp dùng được trong nước cứng nhưng một số khó phân hủy sinh học.</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Score Summary Modal -->
+  <div class="score-summary-modal" id="score-modal">
+    <div class="score-modal-box">
+      <div class="score-badge-circle">
+        <div class="score-num" id="modal-score-val">0</div>
+        <div class="score-total" id="modal-score-max">/ 10 điểm</div>
+      </div>
+      <h3 style="font-size: 1.4rem; color: #1e293b; margin-bottom: 6px;">KẾT QUẢ BÀI LÀM CỦA EM</h3>
+      <p style="color: #64748b; font-size: 0.95rem;" id="modal-student-greeting">Học sinh đã hoàn thành phiếu học tập!</p>
+
+      <div class="summary-box" id="modal-breakdown"></div>
+
+      <div class="sync-status" id="modal-sync-status">
+        <i class="fa-solid fa-cloud-arrow-up"></i> Đang đồng bộ kết quả lên Google Sheets...
+      </div>
+
+      <button type="button" class="btn-save-admin" id="btn-close-score" style="margin-top: 10px;">
+        <i class="fa-solid fa-check"></i> Xem lại chi tiết bài làm
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="admin-modal" id="admin-modal">
+    <div class="admin-box">
+      <div class="admin-header">
+        <h3 class="admin-title"><i class="fa-solid fa-sliders-h" style="color: #2563eb;"></i> BẢNG ĐIỀU KHIỂN QUẢN TRỊ (GIÁO VIÊN)</h3>
+        <button type="button" class="btn-close" id="btn-close-admin">&times;</button>
+      </div>
+
+      <div class="alert-banner" id="admin-alert">
+        <i class="fa-solid fa-triangle-exclamation"></i> <span id="admin-alert-text">Cảnh báo</span>
+      </div>
+
+      <div id="admin-success-toast" style="display: none; background: #ecfdf5; border: 1.5px solid #10b981; color: #065f46; padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; font-weight: 700; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-circle-check"></i> Đã lưu cấu hình và áp dụng thành công lên phiếu học tập!
+      </div>
+
+      <div class="config-grid">
+        <div class="form-group">
+          <label>Môn học:</label>
+          <input type="text" id="cfg-subject" class="form-control" value="HÓA HỌC">
+        </div>
+        <div class="form-group">
+          <label>Khối lớp:</label>
+          <input type="text" id="cfg-grade" class="form-control" value="12">
+        </div>
+        <div class="form-group">
+          <label>Tên bài học:</label>
+          <input type="text" id="cfg-title" class="form-control" value="CHƯƠNG 1: ESTER – LIPID – XÀ PHÒNG & CHẤT GIẶT RỬA">
+        </div>
+        <div class="form-group">
+          <label><strong>Tổng điểm toàn phiếu:</strong></label>
+          <input type="number" id="cfg-total-score" class="form-control" value="10" step="0.5" min="1">
+        </div>
+      </div>
+
+      <!-- Google Apps Script URL Integration -->
+      <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+        <div style="font-weight: 800; color: #166534; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-table-cells"></i> Kết nối Google Sheets (Nhận điểm tự động):
+        </div>
+        <div style="font-size: 0.85rem; color: #15803d; margin-bottom: 8px;">
+          URL Web App Google Apps Script lưu điểm:
+        </div>
+        <input type="url" id="cfg-sheet-url" class="form-control" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+
+      <h4 style="font-size: 1rem; color: #334155; margin: 15px 0 10px; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+        <i class="fa-solid fa-toggle-on"></i> Cấu hình bật/tắt & Điểm tối đa từng khu vực:
+      </h4>
+
+      <div class="sec-toggle-row">
+        <div class="sec-toggle-left">
+          <input type="checkbox" id="cfg-enable-mcq" checked>
+          <label for="cfg-enable-mcq">Khu vực 1: Trắc nghiệm (4 câu)</label>
+        </div>
+        <div>
+          Điểm: <input type="number" class="sec-points-input" id="cfg-pts-mcq" value="2.0" step="0.25">
+        </div>
+      </div>
+
+      <div class="sec-toggle-row">
+        <div class="sec-toggle-left">
+          <input type="checkbox" id="cfg-enable-fill" checked>
+          <label for="cfg-enable-fill">Khu vực 2: Điền khuyết (3 câu)</label>
+        </div>
+        <div>
+          Điểm: <input type="number" class="sec-points-input" id="cfg-pts-fill" value="1.5" step="0.25">
+        </div>
+      </div>
+
+      <div class="sec-toggle-row">
+        <div class="sec-toggle-left">
+          <input type="checkbox" id="cfg-enable-tf" checked>
+          <label for="cfg-enable-tf">Khu vực 3: Đúng / Sai (4 phát biểu)</label>
+        </div>
+        <div>
+          Điểm: <input type="number" class="sec-points-input" id="cfg-pts-tf" value="1.5" step="0.25">
+        </div>
+      </div>
+
+      <div class="sec-toggle-row">
+        <div class="sec-toggle-left">
+          <input type="checkbox" id="cfg-enable-match" checked>
+          <label for="cfg-enable-match">Khu vực 4: Nối cột (4 cặp)</label>
+        </div>
+        <div>
+          Điểm: <input type="number" class="sec-points-input" id="cfg-pts-match" value="1.5" step="0.25">
+        </div>
+      </div>
+
+      <div class="sec-toggle-row">
+        <div class="sec-toggle-left">
+          <input type="checkbox" id="cfg-enable-dnd" checked>
+          <label for="cfg-enable-dnd">Khu vực 5: Kéo thả hình ảnh (3 đối tượng)</label>
+        </div>
+        <div>
+          Điểm: <input type="number" class="sec-points-input" id="cfg-pts-dnd" value="1.5" step="0.25">
+        </div>
+      </div>
+
+      <div class="sec-toggle-row">
+        <div class="sec-toggle-left">
+          <input type="checkbox" id="cfg-enable-video" checked>
+          <label for="cfg-enable-video">Khu vực 6: Video & Điền khuyết (2 câu)</label>
+        </div>
+        <div>
+          Điểm: <input type="number" class="sec-points-input" id="cfg-pts-video" value="2.0" step="0.25">
+        </div>
+      </div>
+
+      <h4 style="font-size: 1rem; color: #334155; margin: 15px 0 10px; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+        <i class="fa-solid fa-photo-film"></i> Cấu hình Smart Video Player & Thay ảnh:
+      </h4>
+
+      <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.86rem; color: #92400e; line-height: 1.5;">
+        <i class="fa-solid fa-lightbulb" style="color: #d97706;"></i> <strong>Lưu ý quan trọng cho điện thoại:</strong> Để học sinh mở được video trên mọi dòng điện thoại (kể cả qua Zalo), thầy/cô nên <strong>dán link YouTube hoặc Google Drive</strong>. Sau đó bấm nút xuất file HTML mới bên dưới để gửi cho học sinh.
+      </div>
+
+      <!-- Video 1 Config Box -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+        <div style="font-weight: 700; color: #4338ca; margin-bottom: 8px;">
+          <i class="fa-solid fa-video"></i> Video 1: Thủy phân ethyl acetate:
+        </div>
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label>URL (YouTube / Google Drive / MP4 trực tuyến):</label>
+          <input type="text" id="cfg-video1-url" class="form-control" placeholder="https://youtube.com/watch?v=... hoặc https://youtu.be/...">
+        </div>
+        <div class="form-group">
+          <label>Hoặc tải tệp Video 1 từ máy tính (.mp4, .webm):</label>
+          <input type="file" id="cfg-video1-file" class="form-control" accept="video/mp4,video/webm">
+        </div>
+      </div>
+
+      <!-- Video 2 Config Box -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+        <div style="font-weight: 700; color: #c2410c; margin-bottom: 8px;">
+          <i class="fa-solid fa-video"></i> Video 2: Xà phòng hóa chất béo:
+        </div>
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label>URL (YouTube / Google Drive / MP4 trực tuyến):</label>
+          <input type="text" id="cfg-video2-url" class="form-control" placeholder="https://youtube.com/watch?v=... hoặc https://youtu.be/...">
+        </div>
+        <div class="form-group">
+          <label>Hoặc tải tệp Video 2 từ máy tính (.mp4, .webm):</label>
+          <input type="file" id="cfg-video2-file" class="form-control" accept="video/mp4,video/webm">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label>Thay ảnh cho đối tượng kéo thả 1 (Sáp ong):</label>
+        <input type="file" id="cfg-img-wax" class="form-control" accept="image/*">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label>Thay ảnh cho đối tượng kéo thả 2 (Dầu hướng dương / Dầu mè):</label>
+        <input type="file" id="cfg-img-omega6" class="form-control" accept="image/*">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label>Thay ảnh cho đối tượng kéo thả 3 (Hoa nhài):</label>
+        <input type="file" id="cfg-img-jasmine" class="form-control" accept="image/*">
+      </div>
+
+      <button type="button" class="btn-save-admin" id="btn-save-config">
+        <i class="fa-solid fa-floppy-disk"></i> LƯU CẤU HÌNH & ÁP DỤNG TRÊN MÁY NÀY
+      </button>
+
+      <button type="button" class="btn-export-file" id="btn-export-html">
+        <i class="fa-solid fa-file-arrow-down"></i> LƯU VÀ TẢI FILE HTML MỚI (GỬI CHO HỌC SINH DÙNG TRÊN ĐIỆN THOẠI)
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toast-notify">
+    <i class="fa-solid fa-circle-check" style="font-size: 1.3rem;"></i>
+    <span id="toast-notify-text">Đã lưu cấu hình và áp dụng thành công!</span>
+  </div>
+
+  <!-- Password Prompt Modal -->
+  <div class="score-summary-modal" id="password-modal">
+    <div class="score-modal-box" style="max-width: 400px; padding: 22px;">
+      <h3 style="font-size: 1.25rem; color: #1e293b; margin-bottom: 8px;"><i class="fa-solid fa-lock" style="color: #4f46e5;"></i> Xác thực Giáo viên</h3>
+      <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 14px;">Vui lòng nhập mật khẩu quản trị để mở cài đặt:</p>
+      <input type="password" id="admin-pass-input" class="form-control" placeholder="Nhập mật khẩu..." style="text-align: center; font-size: 1.1rem; letter-spacing: 2px;">
+      <div id="pass-err" style="color: #ef4444; font-size: 0.85rem; margin-top: 6px; display: none;">Mật khẩu không đúng! Vui lòng thử lại.</div>
+      <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <button type="button" class="form-control" id="btn-cancel-pass" style="background: #f1f5f9; cursor: pointer;">Hủy</button>
+        <button type="button" class="form-control" id="btn-confirm-pass" style="background: #2563eb; color: #fff; cursor: pointer; font-weight: 700;">Đăng nhập</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      subject: "HÓA HỌC",
+      grade: "12",
+      lessonTitle: "CHƯƠNG 1: ESTER – LIPID – XÀ PHÒNG & CHẤT GIẶT RỬA",
+      totalScore: 10.0,
+      sheetScriptUrl: "https://script.google.com/macros/s/AKfycbwtjdBsbgmP0gZbTQLgdc9cSSIWCBJ-u6Vu3xNFHldDgzmu2T7Z6ch_cMOD4vrs1XpyfA/exec",
+      sections: {
+        mcq: { enabled: true, score: 2.0, count: 4 },
+        fill: { enabled: true, score: 1.5, count: 3 },
+        tf: { enabled: true, score: 1.5, count: 4 },
+        match: { enabled: true, score: 1.5, count: 4 },
+        dnd: { enabled: true, score: 1.5, count: 3 },
+        video: { enabled: true, score: 2.0, count: 2 }
+      },
+      video1Url: "https://www.youtube.com/watch?v=DzxTb1ULQS0",
+      video2Url: "https://www.youtube.com/watch?v=Fdzc19UAFK0",
+      customImages: {
+        wax: "",
+        omega6: "",
+        jasmine: ""
+      }
+    };
+
+    let appConfig = JSON.parse(localStorage.getItem('PHT_ESTER_CONFIG')) || DEFAULT_CONFIG;
+    if (!appConfig.sheetScriptUrl) {
+      appConfig.sheetScriptUrl = DEFAULT_CONFIG.sheetScriptUrl;
+    }
+    if (!appConfig.video1Url) {
+      appConfig.video1Url = DEFAULT_CONFIG.video1Url;
+    }
+    if (!appConfig.video2Url) {
+      appConfig.video2Url = DEFAULT_CONFIG.video2Url;
+    }
+    if (!appConfig.customImages) {
+      appConfig.customImages = { wax: "", omega6: "", jasmine: "" };
+    }
+
+    let selectedDndItem = null;
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast-notify');
+      const toastText = document.getElementById('toast-notify-text');
+      toastText.innerText = message;
+      toast.style.background = isError ? '#b91c1c' : '#065f46';
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    function getYouTubeVideoId(url) {
+      if (!url) return null;
+      const cleanUrl = url.trim();
+      const ytRegex = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/i;
+      const match = cleanUrl.match(ytRegex);
+      return (match && match[1]) ? match[1] : null;
+    }
+
+    function getGoogleDriveVideoId(url) {
+      if (!url) return null;
+      const cleanUrl = url.trim();
+      const driveRegex = /drive\.google\.com\/(?:file\/d\/([a-zA-Z0-9_-]+)|open\?id=([a-zA-Z0-9_-]+)|uc\?id=([a-zA-Z0-9_-]+))/i;
+      const match = cleanUrl.match(driveRegex);
+      return match ? (match[1] || match[2] || match[3]) : null;
+    }
+
+    function renderVideoPlayer(wrapperId, videoUrl, defaultPoster, extLinkId) {
+      const wrapper = document.getElementById(wrapperId);
+      const extLink = document.getElementById(extLinkId);
+      if (!wrapper) return;
+      if (!videoUrl || !videoUrl.trim()) {
+        wrapper.innerHTML = `<div style="color: #94a3b8; font-size: 0.9rem; text-align: center; padding: 30px 15px;"><i class="fa-solid fa-video-slash" style="font-size: 2rem; display: block; margin-bottom: 8px;"></i>Chưa có video được thiết lập (Mở Quản trị để dán link)</div>`;
+        if (extLink) extLink.innerHTML = '';
+        return;
+      }
+
+      const trimmed = videoUrl.trim();
+      const ytId = getYouTubeVideoId(trimmed);
+      const driveId = getGoogleDriveVideoId(trimmed);
+
+      if (ytId) {
+        wrapper.innerHTML = `<iframe 
+          src="https://www.youtube.com/embed/${ytId}?playsinline=1&enablejsapi=1&rel=0&modestbranding=1" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          allowfullscreen 
+          playsinline 
+          referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+
+        if (extLink) {
+          extLink.innerHTML = `
+            <a href="https://www.youtube.com/watch?v=${ytId}" target="_blank" rel="noopener noreferrer" class="btn-yt-direct">
+              <i class="fa-brands fa-youtube" style="font-size: 1.2rem;"></i> Bấm vào đây để mở xem trên YouTube (Nếu video không tự phát)
+            </a>
+          `;
+        }
+        return;
+      }
+
+      if (driveId) {
+        wrapper.innerHTML = `<iframe 
+          src="https://drive.google.com/file/d/${driveId}/preview" 
+          allow="autoplay; fullscreen" 
+          allowfullscreen 
+          loading="lazy"></iframe>`;
+
+        if (extLink) {
+          extLink.innerHTML = `
+            <a href="https://drive.google.com/file/d/${driveId}/view" target="_blank" rel="noopener noreferrer" class="btn-yt-direct" style="background: #e0e7ff; color: #3730a3; border-color: #a5b4fc;">
+              <i class="fa-brands fa-google-drive" style="font-size: 1.1rem;"></i> Mở xem trực tiếp trên Google Drive
+            </a>
+          `;
+        }
+        return;
+      }
+
+      if (extLink) extLink.innerHTML = '';
+
+      wrapper.innerHTML = `
+        <video controls playsinline webkit-playsinline preload="metadata" poster="${defaultPoster}">
+          <source src="${trimmed}" type="video/mp4">
+          <source src="${trimmed}" type="video/webm">
+          Trình duyệt không hỗ trợ thẻ video HTML5.
+        </video>
+      `;
+
+      const vidEl = wrapper.querySelector('video');
+      if (vidEl) {
+        try {
+          vidEl.load();
+        } catch (e) {
+          console.warn('Lỗi gọi video.load():', e);
+        }
+      }
+    }
+
+    function compressAndStoreImage(file, key, callback) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 320;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            }
+          } else {
+            if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+          if (!appConfig.customImages) appConfig.customImages = {};
+          appConfig.customImages[key] = compressedDataUrl;
+
+          try {
+            localStorage.setItem('PHT_ESTER_CONFIG', JSON.stringify(appConfig));
+          } catch (err) {
+            console.warn('Lỗi ghi localStorage:', err);
+          }
+
+          callback(compressedDataUrl);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyConfigToUI() {
+      document.getElementById('display-subject').innerText = `${appConfig.subject} ${appConfig.grade}`;
+      document.getElementById('display-lesson-title').innerText = appConfig.lessonTitle;
+
+      document.getElementById('score-badge-mcq').innerText = `Điểm: ${appConfig.sections.mcq.score}`;
+      document.getElementById('score-badge-fill').innerText = `Điểm: ${appConfig.sections.fill.score}`;
+      document.getElementById('score-badge-tf').innerText = `Điểm: ${appConfig.sections.tf.score}`;
+      document.getElementById('score-badge-match').innerText = `Điểm: ${appConfig.sections.match.score}`;
+      document.getElementById('score-badge-dnd').innerText = `Điểm: ${appConfig.sections.dnd.score}`;
+      document.getElementById('score-badge-video').innerText = `Điểm: ${appConfig.sections.video.score}`;
+
+      document.getElementById('sec-mcq').style.display = appConfig.sections.mcq.enabled ? 'block' : 'none';
+      document.getElementById('sec-fill').style.display = appConfig.sections.fill.enabled ? 'block' : 'none';
+      document.getElementById('sec-tf').style.display = appConfig.sections.tf.enabled ? 'block' : 'none';
+      document.getElementById('sec-match').style.display = appConfig.sections.match.enabled ? 'block' : 'none';
+      document.getElementById('sec-dnd').style.display = appConfig.sections.dnd.enabled ? 'block' : 'none';
+      document.getElementById('sec-video').style.display = appConfig.sections.video.enabled ? 'block' : 'none';
+
+      const poster1 = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><rect width='640' height='360' fill='%231e293b'/><circle cx='320' cy='180' r='38' fill='%237c3aed'/><polygon points='310,165 338,180 310,195' fill='%23ffffff'/><text x='320' y='250' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'>Thí nghiệm 1: Thủy phân ethyl acetate</text></svg>";
+      renderVideoPlayer('video-wrapper-1', appConfig.video1Url, poster1, 'video-ext-link-1');
+
+      const poster2 = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><rect width='640' height='360' fill='%231e293b'/><circle cx='320' cy='180' r='38' fill='%23ea580c'/><polygon points='310,165 338,180 310,195' fill='%23ffffff'/><text x='320' y='250' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'>Thí nghiệm 2: Xà phòng hóa chất béo</text></svg>";
+      renderVideoPlayer('video-wrapper-2', appConfig.video2Url, poster2, 'video-ext-link-2');
+
+      if (appConfig.customImages) {
+        if (appConfig.customImages.wax && document.getElementById('img-wax')) document.getElementById('img-wax').src = appConfig.customImages.wax;
+        if (appConfig.customImages.omega6 && document.getElementById('img-omega6')) document.getElementById('img-omega6').src = appConfig.customImages.omega6;
+        if (appConfig.customImages.jasmine && document.getElementById('img-jasmine')) document.getElementById('img-jasmine').src = appConfig.customImages.jasmine;
+      }
+    }
+
+    window.handleMobileSelectChange = function(selectEl, itemId) {
+      const targetZoneId = selectEl.value;
+      const itemEl = document.getElementById(itemId);
+      const sourcePool = document.getElementById('dnd-source-pool');
+      if (!itemEl) return;
+
+      if (!targetZoneId) {
+        sourcePool.appendChild(itemEl);
+        attachReturnButton(itemEl, false);
+        showToast(`Đã đưa "${itemEl.querySelector('.dnd-item-title').innerText}" về lại khay!`);
+        return;
+      }
+
+      const targetZone = document.getElementById(targetZoneId);
+      if (targetZone) {
+        targetZone.appendChild(itemEl);
+        attachReturnButton(itemEl, true);
+        showToast(`Đã chuyển vào ${targetZone.querySelector('.dropzone-label').innerText}`);
+      }
+    };
+
+    function attachReturnButton(itemEl, show) {
+      let retBtn = itemEl.querySelector('.btn-return-pool');
+      if (show) {
+        if (!retBtn) {
+          retBtn = document.createElement('button');
+          retBtn.type = 'button';
+          retBtn.className = 'btn-return-pool';
+          retBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Thu hồi';
+          retBtn.onclick = function(e) {
+            e.stopPropagation();
+            document.getElementById('dnd-source-pool').appendChild(itemEl);
+            const sel = itemEl.querySelector('.dnd-item-select-mobile');
+            if (sel) sel.value = '';
+            attachReturnButton(itemEl, false);
+            showToast(`Đã thu hồi "${itemEl.querySelector('.dnd-item-title').innerText}" về khay!`);
+          };
+          itemEl.appendChild(retBtn);
+        }
+      } else {
+        if (retBtn) retBtn.remove();
+      }
+    }
+
+    function initDragAndDrop() {
+      const items = document.querySelectorAll('.dnd-item');
+      const dropzones = document.querySelectorAll('.dropzone');
+      const sourcePool = document.getElementById('dnd-source-pool');
+
+      let touchElement = null;
+      let touchClone = null;
+      let startX = 0;
+      let startY = 0;
+      let offsetX = 0;
+      let offsetY = 0;
+      let isDraggingTouch = false;
+
+      function updateDropzoneHighlights(show) {
+        dropzones.forEach(zone => {
+          if (show) {
+            zone.classList.add('target-highlight');
+          } else {
+            zone.classList.remove('target-highlight', 'dragover');
+          }
+        });
+      }
+
+      items.forEach(item => {
+        item.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', item.id);
+          item.classList.add('selected');
+        });
+
+        item.addEventListener('dragend', () => {
+          item.classList.remove('selected');
+        });
+
+        item.addEventListener('click', (e) => {
+          if (e.target.tagName === 'SELECT' || e.target.tagName === 'OPTION' || e.target.classList.contains('btn-return-pool')) return;
+          e.stopPropagation();
+
+          if (item.parentElement && item.parentElement.classList.contains('dropzone')) {
+            sourcePool.appendChild(item);
+            item.classList.remove('selected');
+            selectedDndItem = null;
+            const sel = item.querySelector('.dnd-item-select-mobile');
+            if (sel) sel.value = '';
+            attachReturnButton(item, false);
+            updateDropzoneHighlights(false);
+            showToast(`Đã thu hồi "${item.querySelector('.dnd-item-title').innerText}" về khay!`);
+            return;
+          }
+
+          if (selectedDndItem === item) {
+            item.classList.remove('selected');
+            selectedDndItem = null;
+            updateDropzoneHighlights(false);
+          } else {
+            if (selectedDndItem) selectedDndItem.classList.remove('selected');
+            selectedDndItem = item;
+            item.classList.add('selected');
+            updateDropzoneHighlights(true);
+            showToast(`Đang chọn: ${item.querySelector('.dnd-item-title').innerText}. Hãy chạm vào ô bạn muốn đặt!`);
+          }
+        });
+
+        item.addEventListener('touchstart', (e) => {
+          if (e.target.tagName === 'SELECT' || e.target.classList.contains('btn-return-pool')) return;
+          if (e.touches.length !== 1) return;
+          const touch = e.touches[0];
+          touchElement = item;
+          startX = touch.clientX;
+          startY = touch.clientY;
+          const rect = item.getBoundingClientRect();
+          offsetX = touch.clientX - rect.left;
+          offsetY = touch.clientY - rect.top;
+          isDraggingTouch = false;
+        }, { passive: true });
+
+        item.addEventListener('touchmove', (e) => {
+          if (!touchElement || e.touches.length !== 1) return;
+          const touch = e.touches[0];
+          const dist = Math.hypot(touch.clientX - startX, touch.clientY - startY);
+
+          if (!isDraggingTouch && dist > 15) {
+            isDraggingTouch = true;
+            touchClone = touchElement.cloneNode(true);
+            touchClone.classList.add('touch-dragging');
+            const rect = touchElement.getBoundingClientRect();
+            touchClone.style.width = rect.width + 'px';
+            document.body.appendChild(touchClone);
+            touchElement.style.opacity = '0.35';
+          }
+
+          if (isDraggingTouch && touchClone) {
+            if (e.cancelable) e.preventDefault();
+            touchClone.style.left = (touch.clientX - offsetX) + 'px';
+            touchClone.style.top = (touch.clientY - offsetY) + 'px';
+
+            touchClone.style.visibility = 'hidden';
+            const targetUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+            touchClone.style.visibility = 'visible';
+
+            dropzones.forEach(zone => {
+              if (targetUnder && (zone.contains(targetUnder) || zone === targetUnder)) {
+                zone.classList.add('dragover');
+              } else {
+                zone.classList.remove('dragover');
+              }
+            });
+          }
+        }, { passive: false });
+
+        item.addEventListener('touchend', (e) => {
+          if (touchClone) {
+            const touch = e.changedTouches[0];
+            touchClone.style.visibility = 'hidden';
+            const targetUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+            touchClone.remove();
+            touchClone = null;
+
+            dropzones.forEach(zone => zone.classList.remove('dragover'));
+
+            let droppedZone = null;
+            dropzones.forEach(zone => {
+              if (targetUnder && (zone.contains(targetUnder) || zone === targetUnder)) {
+                droppedZone = zone;
+              }
+            });
+
+            if (droppedZone && touchElement) {
+              droppedZone.appendChild(touchElement);
+              attachReturnButton(touchElement, true);
+              const sel = touchElement.querySelector('.dnd-item-select-mobile');
+              if (sel) sel.value = droppedZone.id;
+              showToast(`Đã xếp thẻ vào ${droppedZone.querySelector('.dropzone-label').innerText}`);
+            } else if (targetUnder && (sourcePool.contains(targetUnder) || sourcePool === targetUnder)) {
+              sourcePool.appendChild(touchElement);
+              attachReturnButton(touchElement, false);
+              const sel = touchElement.querySelector('.dnd-item-select-mobile');
+              if (sel) sel.value = '';
+            }
+          }
+
+          if (touchElement) {
+            touchElement.style.opacity = '1';
+          }
+          touchElement = null;
+          isDraggingTouch = false;
+        });
+      });
+
+      dropzones.forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('dragover');
+        });
+
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('dragover');
+        });
+
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('dragover');
+          const id = e.dataTransfer.getData('text/plain');
+          const el = document.getElementById(id);
+          if (el) {
+            zone.appendChild(el);
+            attachReturnButton(el, true);
+            const sel = el.querySelector('.dnd-item-select-mobile');
+            if (sel) sel.value = zone.id;
+            if (selectedDndItem) {
+              selectedDndItem.classList.remove('selected');
+              selectedDndItem = null;
+            }
+            updateDropzoneHighlights(false);
+          }
+        });
+
+        zone.addEventListener('click', () => {
+          if (selectedDndItem) {
+            zone.appendChild(selectedDndItem);
+            attachReturnButton(selectedDndItem, true);
+            const sel = selectedDndItem.querySelector('.dnd-item-select-mobile');
+            if (sel) sel.value = zone.id;
+            selectedDndItem.classList.remove('selected');
+            selectedDndItem = null;
+            updateDropzoneHighlights(false);
+            showToast(`Đã đưa thẻ vào ô thành công!`);
+          }
+        });
+      });
+
+      sourcePool.addEventListener('click', () => {
+        if (selectedDndItem) {
+          sourcePool.appendChild(selectedDndItem);
+          attachReturnButton(selectedDndItem, false);
+          const sel = selectedDndItem.querySelector('.dnd-item-select-mobile');
+          if (sel) sel.value = '';
+          selectedDndItem.classList.remove('selected');
+          selectedDndItem = null;
+          updateDropzoneHighlights(false);
+        }
+      });
+    }
+
+    function initAdminFeatures() {
+      const openBtn = document.getElementById('open-admin-btn');
+      const passModal = document.getElementById('password-modal');
+      const passInput = document.getElementById('admin-pass-input');
+      const passErr = document.getElementById('pass-err');
+      const confirmPassBtn = document.getElementById('btn-confirm-pass');
+      const cancelPassBtn = document.getElementById('btn-cancel-pass');
+
+      const adminModal = document.getElementById('admin-modal');
+      const closeAdminBtn = document.getElementById('btn-close-admin');
+      const saveAdminBtn = document.getElementById('btn-save-config');
+      const adminAlert = document.getElementById('admin-alert');
+      const adminAlertText = document.getElementById('admin-alert-text');
+      const adminSuccessToast = document.getElementById('admin-success-toast');
+
+      openBtn.addEventListener('click', () => {
+        passInput.value = "";
+        passErr.style.display = 'none';
+        passModal.style.display = 'flex';
+        passInput.focus();
+      });
+
+      cancelPassBtn.addEventListener('click', () => {
+        passModal.style.display = 'none';
+      });
+
+      function handlePasswordSubmit() {
+        if (passInput.value === '1230') {
+          passModal.style.display = 'none';
+          loadConfigToAdminForm();
+          adminModal.style.display = 'flex';
+        } else {
+          passErr.style.display = 'block';
+        }
+      }
+
+      confirmPassBtn.addEventListener('click', handlePasswordSubmit);
+      passInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handlePasswordSubmit();
+      });
+
+      closeAdminBtn.addEventListener('click', () => {
+        adminModal.style.display = 'none';
+      });
+
+      function loadConfigToAdminForm() {
+        document.getElementById('cfg-subject').value = appConfig.subject;
+        document.getElementById('cfg-grade').value = appConfig.grade;
+        document.getElementById('cfg-title').value = appConfig.lessonTitle;
+        document.getElementById('cfg-total-score').value = appConfig.totalScore;
+        document.getElementById('cfg-sheet-url').value = appConfig.sheetScriptUrl || '';
+
+        document.getElementById('cfg-enable-mcq').checked = appConfig.sections.mcq.enabled;
+        document.getElementById('cfg-pts-mcq').value = appConfig.sections.mcq.score;
+
+        document.getElementById('cfg-enable-fill').checked = appConfig.sections.fill.enabled;
+        document.getElementById('cfg-pts-fill').value = appConfig.sections.fill.score;
+
+        document.getElementById('cfg-enable-tf').checked = appConfig.sections.tf.enabled;
+        document.getElementById('cfg-pts-tf').value = appConfig.sections.tf.score;
+
+        document.getElementById('cfg-enable-match').checked = appConfig.sections.match.enabled;
+        document.getElementById('cfg-pts-match').value = appConfig.sections.match.score;
+
+        document.getElementById('cfg-enable-dnd').checked = appConfig.sections.dnd.enabled;
+        document.getElementById('cfg-pts-dnd').value = appConfig.sections.dnd.score;
+
+        document.getElementById('cfg-enable-video').checked = appConfig.sections.video.enabled;
+        document.getElementById('cfg-pts-video').value = appConfig.sections.video.score;
+
+        document.getElementById('cfg-video1-url').value = appConfig.video1Url || '';
+        document.getElementById('cfg-video2-url').value = appConfig.video2Url || '';
+
+        adminAlert.style.display = 'none';
+        adminSuccessToast.style.display = 'none';
+      }
+
+      function saveConfigFromForm() {
+        const total = parseFloat(document.getElementById('cfg-total-score').value) || 0;
+        
+        let sumPoints = 0;
+        if (document.getElementById('cfg-enable-mcq').checked) sumPoints += parseFloat(document.getElementById('cfg-pts-mcq').value) || 0;
+        if (document.getElementById('cfg-enable-fill').checked) sumPoints += parseFloat(document.getElementById('cfg-pts-fill').value) || 0;
+        if (document.getElementById('cfg-enable-tf').checked) sumPoints += parseFloat(document.getElementById('cfg-pts-tf').value) || 0;
+        if (document.getElementById('cfg-enable-match').checked) sumPoints += parseFloat(document.getElementById('cfg-pts-match').value) || 0;
+        if (document.getElementById('cfg-enable-dnd').checked) sumPoints += parseFloat(document.getElementById('cfg-pts-dnd').value) || 0;
+        if (document.getElementById('cfg-enable-video').checked) sumPoints += parseFloat(document.getElementById('cfg-pts-video').value) || 0;
+
+        sumPoints = Math.round(sumPoints * 100) / 100;
+
+        if (Math.abs(sumPoints - total) > 0.001) {
+          const msg = `LƯU Ý: Tổng điểm các phần (${sumPoints} đ) không bằng Tổng điểm toàn phiếu (${total} đ)! Vui lòng điều chỉnh lại.`;
+          adminAlertText.innerText = msg;
+          adminAlert.style.display = 'flex';
+          adminSuccessToast.style.display = 'none';
+          showToast(msg, true);
+          adminAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return false;
+        }
+
+        appConfig.subject = document.getElementById('cfg-subject').value.trim();
+        appConfig.grade = document.getElementById('cfg-grade').value.trim();
+        appConfig.lessonTitle = document.getElementById('cfg-title').value.trim();
+        appConfig.totalScore = total;
+        appConfig.sheetScriptUrl = document.getElementById('cfg-sheet-url').value.trim();
+
+        appConfig.sections.mcq.enabled = document.getElementById('cfg-enable-mcq').checked;
+        appConfig.sections.mcq.score = parseFloat(document.getElementById('cfg-pts-mcq').value) || 0;
+
+        appConfig.sections.fill.enabled = document.getElementById('cfg-enable-fill').checked;
+        appConfig.sections.fill.score = parseFloat(document.getElementById('cfg-pts-fill').value) || 0;
+
+        appConfig.sections.tf.enabled = document.getElementById('cfg-enable-tf').checked;
+        appConfig.sections.tf.score = parseFloat(document.getElementById('cfg-pts-tf').value) || 0;
+
+        appConfig.sections.match.enabled = document.getElementById('cfg-enable-match').checked;
+        appConfig.sections.match.score = parseFloat(document.getElementById('cfg-pts-match').value) || 0;
+
+        appConfig.sections.dnd.enabled = document.getElementById('cfg-enable-dnd').checked;
+        appConfig.sections.dnd.score = parseFloat(document.getElementById('cfg-pts-dnd').value) || 0;
+
+        appConfig.sections.video.enabled = document.getElementById('cfg-enable-video').checked;
+        appConfig.sections.video.score = parseFloat(document.getElementById('cfg-pts-video').value) || 0;
+
+        const customUrl1 = document.getElementById('cfg-video1-url').value.trim();
+        appConfig.video1Url = customUrl1;
+
+        const customUrl2 = document.getElementById('cfg-video2-url').value.trim();
+        appConfig.video2Url = customUrl2;
+
+        try {
+          localStorage.setItem('PHT_ESTER_CONFIG', JSON.stringify(appConfig));
+        } catch (e) {
+          console.warn("Lưu localStorage (có thể do ảnh quá nặng):", e);
+          showToast("Lưu ý: Bộ nhớ trình duyệt đầy do ảnh nặng, hãy bấm nút 'LƯU VÀ TẢI FILE HTML MỚI' để lưu vĩnh viễn!", true);
+        }
+
+        applyConfigToUI();
+        adminAlert.style.display = 'none';
+        adminSuccessToast.style.display = 'flex';
+        return true;
+      }
+
+      saveAdminBtn.addEventListener('click', () => {
+        if (saveConfigFromForm()) {
+          showToast("✓ Đã lưu cấu hình và áp dụng thành công lên phiếu học tập!");
+          setTimeout(() => {
+            adminModal.style.display = 'none';
+          }, 700);
+        }
+      });
+
+      document.getElementById('btn-export-html').addEventListener('click', () => {
+        if (!saveConfigFromForm()) return;
+
+        try {
+          let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+          const configPattern = /const DEFAULT_CONFIG = \{[\s\S]*?\n\s*\};/;
+          const newConfigString = `const DEFAULT_CONFIG = ${JSON.stringify(appConfig, null, 2)};`;
+
+          if (configPattern.test(fullHtml)) {
+            fullHtml = fullHtml.replace(configPattern, newConfigString);
+          }
+
+          const filename = 'PHT_Ester_Lipid_XaPhong.html';
+          const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+          const downloadUrl = URL.createObjectURL(blob);
+
+          const downloadLink = document.createElement('a');
+          downloadLink.setAttribute('href', downloadUrl);
+          downloadLink.setAttribute('download', filename);
+          downloadLink.style.display = 'none';
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+
+          setTimeout(() => {
+            document.body.removeChild(downloadLink);
+            URL.revokeObjectURL(downloadUrl);
+          }, 1500);
+
+          showToast("✓ Đã tải file HTML mới thành công! Thầy/cô kiểm tra thư mục Downloads (Tải xuống).");
+          setTimeout(() => {
+            adminModal.style.display = 'none';
+          }, 1200);
+        } catch (err) {
+          console.error('Lỗi xuất file HTML:', err);
+          showToast("Không thể tự động tải file trong cửa sổ xem trước. Hãy mở file trực tiếp bằng Chrome/Edge rồi bấm tải lại!", true);
+        }
+      });
+
+      document.getElementById('cfg-video1-file').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const localUrl = URL.createObjectURL(file);
+          appConfig.video1Url = localUrl;
+          document.getElementById('cfg-video1-url').value = file.name;
+          const poster1 = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><rect width='640' height='360' fill='%231e293b'/><circle cx='320' cy='180' r='38' fill='%237c3aed'/><polygon points='310,165 338,180 310,195' fill='%23ffffff'/><text x='320' y='250' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'>Thí nghiệm 1: Thủy phân ethyl acetate</text></svg>";
+          renderVideoPlayer('video-wrapper-1', localUrl, poster1, 'video-ext-link-1');
+          showToast(`Đã nạp video 1: ${file.name}`);
+        }
+      });
+
+      document.getElementById('cfg-video2-file').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const localUrl = URL.createObjectURL(file);
+          appConfig.video2Url = localUrl;
+          document.getElementById('cfg-video2-url').value = file.name;
+          const poster2 = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><rect width='640' height='360' fill='%231e293b'/><circle cx='320' cy='180' r='38' fill='%23ea580c'/><polygon points='310,165 338,180 310,195' fill='%23ffffff'/><text x='320' y='250' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'>Thí nghiệm 2: Xà phòng hóa chất béo</text></svg>";
+          renderVideoPlayer('video-wrapper-2', localUrl, poster2, 'video-ext-link-2');
+          showToast(`Đã nạp video 2: ${file.name}`);
+        }
+      });
+
+      document.getElementById('cfg-img-wax').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          compressAndStoreImage(file, 'wax', (dataUrl) => {
+            document.getElementById('img-wax').src = dataUrl;
+            showToast("Đã cập nhật ảnh Sáp ong thành công!");
+          });
+        }
+      });
+
+      document.getElementById('cfg-img-omega6').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          compressAndStoreImage(file, 'omega6', (dataUrl) => {
+            document.getElementById('img-omega6').src = dataUrl;
+            showToast("Đã cập nhật ảnh Dầu hướng dương / Dầu mè thành công!");
+          });
+        }
+      });
+
+      document.getElementById('cfg-img-jasmine').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          compressAndStoreImage(file, 'jasmine', (dataUrl) => {
+            document.getElementById('img-jasmine').src = dataUrl;
+            showToast("Đã cập nhật ảnh Hoa nhài thành công!");
+          });
+        }
+      });
+    }
+
+    function gradeAssignment() {
+      const studentName = document.getElementById('student-name').value.trim();
+      const studentClass = document.getElementById('student-class').value.trim();
+
+      if (!studentName || !studentClass) {
+        showToast("Vui lòng điền đầy đủ Họ và tên cùng Lớp trước khi nộp bài!", true);
+        document.getElementById('student-name').focus();
+        return;
+      }
+
+      let totalEarnedScore = 0;
+      let totalQuestions = 0;
+      let totalCorrect = 0;
+      let totalIncorrect = 0;
+      let totalUnanswered = 0;
+
+      const breakdownDetails = [];
+
+      // 1. Chấm Trắc nghiệm
+      if (appConfig.sections.mcq.enabled) {
+        const mcqItems = document.querySelectorAll('#sec-mcq .q-item');
+        let mcqCorrect = 0;
+        let mcqCount = mcqItems.length;
+
+        mcqItems.forEach((item, idx) => {
+          totalQuestions++;
+          const correctVal = item.getAttribute('data-correct');
+          const checked = item.querySelector(`input[name="mcq-${idx}"]:checked`);
+          const fb = item.querySelector('.result-feedback');
+          fb.style.display = 'block';
+
+          if (!checked) {
+            totalUnanswered++;
+            fb.className = 'result-feedback is-incorrect';
+            fb.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Chưa làm! Đáp án đúng: <strong>${correctVal}</strong>`;
+          } else if (checked.value === correctVal) {
+            totalCorrect++;
+            mcqCorrect++;
+            fb.className = 'result-feedback is-correct';
+            fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Chính xác!`;
+          } else {
+            totalIncorrect++;
+            fb.className = 'result-feedback is-incorrect';
+            fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Sai! Đáp án đúng: <strong>${correctVal}</strong>`;
+          }
+        });
+
+        const earned = mcqCount > 0 ? (mcqCorrect / mcqCount) * appConfig.sections.mcq.score : 0;
+        totalEarnedScore += earned;
+        breakdownDetails.push({ name: "Khu vực 1: Trắc nghiệm", correct: mcqCorrect, total: mcqCount, earned: earned, max: appConfig.sections.mcq.score });
+      }
+
+      // 2. Chấm Điền khuyết
+      if (appConfig.sections.fill.enabled) {
+        const fillItems = document.querySelectorAll('#sec-fill .fill-sentence');
+        let fillCorrect = 0;
+        let fillCount = fillItems.length;
+
+        fillItems.forEach(item => {
+          totalQuestions++;
+          const ans = item.getAttribute('data-ans');
+          const sel = item.querySelector('.fill-select');
+          const fb = item.querySelector('.result-feedback');
+          fb.style.display = 'block';
+
+          if (!sel.value) {
+            totalUnanswered++;
+            fb.className = 'result-feedback is-incorrect';
+            fb.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Chưa làm!`;
+          } else if (sel.value === ans) {
+            totalCorrect++;
+            fillCorrect++;
+            fb.className = 'result-feedback is-correct';
+            fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Chính xác!`;
+          } else {
+            totalIncorrect++;
+            fb.className = 'result-feedback is-incorrect';
+            fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Chưa đúng!`;
+          }
+        });
+
+        const earned = fillCount > 0 ? (fillCorrect / fillCount) * appConfig.sections.fill.score : 0;
+        totalEarnedScore += earned;
+        breakdownDetails.push({ name: "Khu vực 2: Điền khuyết", correct: fillCorrect, total: fillCount, earned: earned, max: appConfig.sections.fill.score });
+      }
+
+      // 3. Chấm Đúng / Sai
+      if (appConfig.sections.tf.enabled) {
+        const tfRows = document.querySelectorAll('#sec-tf .tf-row');
+        let tfCorrect = 0;
+        let tfCount = tfRows.length;
+
+        tfRows.forEach((row, idx) => {
+          totalQuestions++;
+          const correct = row.getAttribute('data-correct');
+          const checked = row.querySelector(`input[name="tf-${idx}"]:checked`);
+
+          if (!checked) {
+            totalUnanswered++;
+            row.style.backgroundColor = '#fef2f2';
+          } else if (checked.value === correct) {
+            totalCorrect++;
+            tfCorrect++;
+            row.style.backgroundColor = '#ecfdf5';
+          } else {
+            totalIncorrect++;
+            row.style.backgroundColor = '#fef2f2';
+          }
+        });
+
+        const earned = tfCount > 0 ? (tfCorrect / tfCount) * appConfig.sections.tf.score : 0;
+        totalEarnedScore += earned;
+        breakdownDetails.push({ name: "Khu vực 3: Đúng / Sai", correct: tfCorrect, total: tfCount, earned: earned, max: appConfig.sections.tf.score });
+      }
+
+      // 4. Chấm Nối cột
+      if (appConfig.sections.match.enabled) {
+        const matchRows = document.querySelectorAll('#sec-match .match-row');
+        let matchCorrect = 0;
+        let matchCount = matchRows.length;
+
+        matchRows.forEach(row => {
+          totalQuestions++;
+          const ans = row.getAttribute('data-ans');
+          const sel = row.querySelector('select');
+
+          if (!sel.value) {
+            totalUnanswered++;
+            row.style.backgroundColor = '#fef2f2';
+          } else if (sel.value === ans) {
+            totalCorrect++;
+            matchCorrect++;
+            row.style.backgroundColor = '#ecfdf5';
+          } else {
+            totalIncorrect++;
+            row.style.backgroundColor = '#fef2f2';
+          }
+        });
+
+        const earned = matchCount > 0 ? (matchCorrect / matchCount) * appConfig.sections.match.score : 0;
+        totalEarnedScore += earned;
+        breakdownDetails.push({ name: "Khu vực 4: Nối cột", correct: matchCorrect, total: matchCount, earned: earned, max: appConfig.sections.match.score });
+      }
+
+      // 5. Chấm Kéo thả
+      if (appConfig.sections.dnd.enabled) {
+        const dropzones = document.querySelectorAll('#sec-dnd .dropzone');
+        let dndCorrect = 0;
+        let dndCount = dropzones.length;
+
+        dropzones.forEach(zone => {
+          totalQuestions++;
+          const acceptId = zone.getAttribute('data-accept');
+          const childItem = zone.querySelector('.dnd-item');
+
+          if (!childItem) {
+            totalUnanswered++;
+            zone.style.borderColor = '#ef4444';
+            zone.style.backgroundColor = '#fef2f2';
+          } else if (childItem.getAttribute('data-match') === acceptId) {
+            totalCorrect++;
+            dndCorrect++;
+            zone.style.borderColor = '#10b981';
+            zone.style.backgroundColor = '#ecfdf5';
+          } else {
+            totalIncorrect++;
+            zone.style.borderColor = '#ef4444';
+            zone.style.backgroundColor = '#fef2f2';
+          }
+        });
+
+        const earned = dndCount > 0 ? (dndCorrect / dndCount) * appConfig.sections.dnd.score : 0;
+        totalEarnedScore += earned;
+        breakdownDetails.push({ name: "Khu vực 5: Kéo thả ảnh", correct: dndCorrect, total: dndCount, earned: earned, max: appConfig.sections.dnd.score });
+      }
+
+      // 6. Chấm Video + Điền khuyết
+      if (appConfig.sections.video.enabled) {
+        const vidItems = document.querySelectorAll('#sec-video .fill-sentence');
+        let vidCorrect = 0;
+        let vidCount = vidItems.length;
+
+        vidItems.forEach(item => {
+          totalQuestions++;
+          const ans = item.getAttribute('data-ans');
+          const sel = item.querySelector('.fill-select');
+          const fb = item.querySelector('.result-feedback');
+          fb.style.display = 'block';
+
+          if (!sel.value) {
+            totalUnanswered++;
+            fb.className = 'result-feedback is-incorrect';
+            fb.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Chưa chọn!`;
+          } else if (sel.value === ans) {
+            totalCorrect++;
+            vidCorrect++;
+            fb.className = 'result-feedback is-correct';
+            fb.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đúng!`;
+          } else {
+            totalIncorrect++;
+            fb.className = 'result-feedback is-incorrect';
+            fb.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Chưa đúng!`;
+          }
+        });
+
+        const earned = vidCount > 0 ? (vidCorrect / vidCount) * appConfig.sections.video.score : 0;
+        totalEarnedScore += earned;
+        breakdownDetails.push({ name: "Khu vực 6: Video & Điền khuyết", correct: vidCorrect, total: vidCount, earned: earned, max: appConfig.sections.video.score });
+      }
+
+      totalEarnedScore = Math.round(totalEarnedScore * 100) / 100;
+
+      document.getElementById('modal-score-val').innerText = totalEarnedScore;
+      document.getElementById('modal-score-max').innerText = `/ ${appConfig.totalScore} điểm`;
+      document.getElementById('modal-student-greeting').innerText = `Học sinh: ${studentName} - Lớp: ${studentClass}`;
+
+      let breakdownHtml = '';
+      breakdownDetails.forEach(b => {
+        breakdownHtml += `
+          <div class="summary-row">
+            <span>${b.name} (${b.correct}/${b.total} câu)</span>
+            <strong>${Math.round(b.earned * 100) / 100} / ${b.max} đ</strong>
+          </div>
+        `;
+      });
+      breakdownHtml += `
+        <div class="summary-row" style="margin-top: 6px; font-weight: 800; color: #1e3c72; border-top: 2px solid #cbd5e1; padding-top: 8px;">
+          <span>Tổng kết (Đúng ${totalCorrect} / Sai ${totalIncorrect} / Chưa làm ${totalUnanswered}):</span>
+          <span>${totalEarnedScore} điểm</span>
+        </div>
+      `;
+      document.getElementById('modal-breakdown').innerHTML = breakdownHtml;
+
+      document.getElementById('score-modal').style.display = 'flex';
+
+      const syncStatus = document.getElementById('modal-sync-status');
+      if (appConfig.sheetScriptUrl && appConfig.sheetScriptUrl.startsWith('http')) {
+        syncStatus.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang gửi kết quả về Google Sheets...`;
+
+        const payload = {
+          hoTen: studentName,
+          lop: studentClass,
+          diem: totalEarnedScore,
+          soCauDung: totalCorrect,
+          soCauSai: totalIncorrect,
+          soCauChuaLam: totalUnanswered,
+          tongSoCau: totalQuestions,
+          thoiGian: new Date().toLocaleString('vi-VN')
+        };
+
+        fetch(appConfig.sheetScriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        .then(() => {
+          syncStatus.innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="color: #10b981;"></i> Đã lưu kết quả thành công vào Google Sheets!`;
+          syncStatus.style.background = '#ecfdf5';
+          syncStatus.style.color = '#065f46';
+          syncStatus.style.borderColor = '#86efac';
+        })
+        .catch(err => {
+          console.warn('Lỗi gửi Sheets:', err);
+          syncStatus.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Đã hoàn thành bài làm (Không gửi được Sheets).`;
+        });
+      } else {
+        syncStatus.innerHTML = `<i class="fa-solid fa-info-circle"></i> Chưa cấu hình link Google Sheets trong Quản trị.`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyConfigToUI();
+      initDragAndDrop();
+      initAdminFeatures();
+
+      document.getElementById('btn-submit').addEventListener('click', gradeAssignment);
+      document.getElementById('btn-close-score').addEventListener('click', () => {
+        document.getElementById('score-modal').style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
